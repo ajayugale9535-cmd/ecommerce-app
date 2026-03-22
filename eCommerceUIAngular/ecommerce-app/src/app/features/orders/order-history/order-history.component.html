@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h4 class="mb-4">My Orders</h4>
+
+  <div *ngIf="orders.length === 0" class="text-muted">No orders yet.</div>
+
+  <table *ngIf="orders.length > 0" class="table table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>Ref #</th>
+        <th>Date</th>
+        <th>Total</th>
+        <th>GST</th>
+        <th>Payable</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let o of orders"
+          [routerLink]="['/orders', o.orderID]"
+          style="cursor:pointer">
+        <td>{{ o.orderRefNumber }}</td>
+        <td>{{ o.orderDate | date:'dd MMM yyyy, HH:mm' }}</td>
+        <td>${{ o.orderTotalAmount.toFixed(2) }}</td>
+        <td>${{ o.gstAmount.toFixed(2) }}</td>
+        <td class="fw-bold">${{ o.payableAmount.toFixed(2) }}</td>
+        <td><span class="badge bg-success">{{ o.status }}</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

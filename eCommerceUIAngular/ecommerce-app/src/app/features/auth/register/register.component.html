@@ -1,0 +1,74 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h3 class="card-title mb-4">Create Account</h3>
+
+          <div *ngIf="success" class="alert alert-success">
+            Registration successful! Redirecting to login...
+          </div>
+          <div *ngIf="serverError" class="alert alert-danger">{{ serverError }}</div>
+
+          <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label">Email *</label>
+              <input type="email" class="form-control"
+                     [class.is-invalid]="f['email'].invalid && f['email'].touched"
+                     formControlName="email">
+              <div class="invalid-feedback">Enter a valid email address.</div>
+            </div>
+
+            <!-- Mobile -->
+            <div class="mb-3">
+              <label class="form-label">Mobile Number *</label>
+              <input type="text" class="form-control" maxlength="8"
+                     [class.is-invalid]="f['mobileNumber'].invalid && f['mobileNumber'].touched"
+                     formControlName="mobileNumber">
+              <div class="invalid-feedback">Must be 8 digits starting with 6 or 9.</div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label class="form-label">Password *</label>
+              <input type="password" class="form-control"
+                     [class.is-invalid]="f['password'].invalid && f['password'].touched"
+                     formControlName="password">
+              <div class="invalid-feedback">
+               <!-- CORRECT — escape the @ symbol -->
+8-12 characters, 1 uppercase, 1 number, 1 symbol (!&#64;#$*&amp;).
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3">
+              <label class="form-label">Confirm Password *</label>
+              <input type="password" class="form-control"
+                     [class.is-invalid]="(f['confirmPassword'].touched && form.errors?.['mismatch'])"
+                     formControlName="confirmPassword">
+              <div class="invalid-feedback">Passwords do not match.</div>
+            </div>
+
+            <!-- Terms -->
+            <div class="mb-4 form-check">
+              <input type="checkbox" class="form-check-input"
+                     [class.is-invalid]="f['agreeTerms'].invalid && f['agreeTerms'].touched"
+                     formControlName="agreeTerms" id="terms">
+              <label class="form-check-label" for="terms">
+                I agree to the Terms and Conditions *
+              </label>
+              <div class="invalid-feedback">You must accept the terms.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+            <p class="text-center mt-3">
+              Already have an account? <a routerLink="/auth/login">Sign In</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
